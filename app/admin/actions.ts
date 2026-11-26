@@ -8,7 +8,7 @@ export async function signIn(_previous: { error: string }, form: FormData) {
   if (!backendConfigured()) return { error: 'Connect Supabase before signing in.' };
   const email = String(form.get('email') || '').trim().toLowerCase();
   const password = String(form.get('password') || '');
-  if (email !== 'saitharunreddy@writecode.in' || !password || password.length > 256) return { error: 'Unable to sign in. Check your owner email and password.' };
+  if (email !== 'durgamanohar15@gmail.com' || !password || password.length > 256) return { error: 'Unable to sign in. Check your owner email and password.' };
   const db = await sessionDatabase();
   const { error } = await db.auth.signInWithPassword({ email, password });
   if (error) return { error: 'Unable to sign in. Check your credentials or try again later.' };
@@ -50,9 +50,9 @@ export async function createUpload(form: FormData) {
     if (!(file instanceof File) || file.size === 0 || file.size > 4_000_000) return { error: 'Choose a PNG, JPEG, WebP, or PDF up to 4 MB. Photos are shrunk automatically; large PDFs need compressing first.' };
     const bytes = Buffer.from(await file.arrayBuffer());
     const extension = bytes.subarray(0, 5).toString() === '%PDF-' ? 'pdf'
-      : bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) ? 'png'
-      : bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 ? 'jpg'
-      : bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP' ? 'webp' : '';
+      : bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ? 'png'
+        : bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 ? 'jpg'
+          : bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP' ? 'webp' : '';
     if (!extension) return { error: 'This file format is not supported.' };
     const contentType = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' }[extension]!;
     const path = `${crypto.randomUUID()}.${extension}`;

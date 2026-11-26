@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { getContent } from '../lib/content';
 import { SIGNATURE_LETTERS, SIGNATURE_SWASH, SIGNATURE_VIEWBOX } from '../lib/signature';
-export const alt = 'Sai Tharun Reddy | Java and Spring Boot developer';
+export const alt = 'Durga Manohar Mallelli | Software & Backend Developer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const revalidate = 300;
@@ -14,6 +14,6 @@ export default async function Image() {
     </div>
     <div style={{ fontSize: 94, fontWeight: 500, letterSpacing: -3, marginTop: 44, display: 'flex', color: '#14213d', lineHeight: 1.1 }}>{profile.brand}</div>
     <div style={{ fontSize: 29, lineHeight: 1.7, marginTop: 32, display: 'flex', maxWidth: 1000 }}>{profile.headline}</div>
-    <div style={{ fontSize: 21, marginTop: 'auto', display: 'flex', color: '#566179' }}>saitharunreddy.me</div>
+    <div style={{ fontSize: 21, marginTop: 'auto', display: 'flex', color: '#566179' }}>devfolio-manu.netlify.app</div>
   </div>, size);
 }

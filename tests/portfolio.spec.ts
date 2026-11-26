@@ -10,7 +10,7 @@ test('content validation rejects executable links and supports empty collections
   expect(contentSchema.safeParse(valid).success).toBeTruthy();
   valid.profile.github = 'javascript:alert(1)';
   expect(contentSchema.safeParse(valid).success).toBeFalsy();
-  valid.profile.github = 'https://github.com/saitharun1903';
+  valid.profile.github = 'https://github.com/DurgaManohar-15';
   valid.profile.portrait = '//untrusted.test/picture';
   expect(contentSchema.safeParse(valid).success).toBeFalsy();
 });
@@ -79,12 +79,12 @@ test('light responsive layouts, images, and contact links', async ({ page }) => 
   for (const width of [1440, 1280, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Sai Tharun');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Reddy');
-    await expect(page.locator('.hero-headline')).toHaveText('Aspiring Backend Developer | Java & Spring Boot | SQL | AI/ML | Cloud | DSA | CSE Student');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Durga Manohar');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Mallelli');
+    await expect(page.locator('.hero-headline')).toHaveText('Aspiring Software & Backend Developer | Core Java, REST APIs, MySQL, React | CSE Student');
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(248, 249, 252)');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-    await expect(page.locator('.email-address')).toHaveAttribute('href', 'mailto:saitharunreddy@writecode.in');
+    await expect(page.locator('.email-address')).toHaveAttribute('href', 'mailto:durgamanohar15@gmail.com');
     await page.screenshot({ path: `test-results/hero-${width}.png`, animations: 'disabled' });
     // Reach every project through its real document position and check loaded images.
     await page.locator('#contact').scrollIntoViewIfNeeded();
@@ -100,10 +100,10 @@ test('projects stay readable in normal document flow', async ({ page }) => {
   for (const width of [1440, 768, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.locator('.project-card')).toHaveCount(4);
+    await expect(page.locator('.project-card')).toHaveCount(5);
     const cards = await page.locator('.project-card').evaluateAll(elements => elements.map(element => element.getBoundingClientRect().toJSON()));
     for (let index = 1; index < cards.length; index++) expect(cards[index].top).toBeGreaterThanOrEqual(cards[index - 1].bottom - 1);
-    await expect(page.getByRole('link', { name: 'LeetCode', exact: true })).toHaveAttribute('href', 'https://leetcode.com/u/koppulasaitharunreddy/');
+    await expect(page.getByRole('link', { name: 'LeetCode', exact: true })).toHaveAttribute('href', 'https://leetcode.com/u/DurgaManohar_15/');
   }
 });
 test('project dialogs, mobile menu, clipboard, and real resume download', async ({ page, request, context }) => {
@@ -114,17 +114,17 @@ test('project dialogs, mobile menu, clipboard, and real resume download', async 
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('navigation').getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
-  await page.getByRole('button', { name: 'Explore project' }).first().click();
+  await page.getByRole('button', { name: 'Explore project' }).nth(3).click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog').getByRole('link', { name: 'Visit website' })).toHaveAttribute('href', 'https://writecode.in');
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Visit website' })).toHaveAttribute('href', 'https://devfolio-manu.netlify.app');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await page.getByRole('button', { name: 'Copy email' }).click();
   await expect(page.getByRole('button', { name: 'Copied', exact: true })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('saitharunreddy@writecode.in');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('durgamanohar15@gmail.com');
   const downloadPromise = page.waitForEvent('download');
   await page.locator('.hero').getByRole('link', { name: 'Download Resume', exact: true }).click();
-  expect((await downloadPromise).suggestedFilename()).toBe('Sai-Tharun-Reddy-Resume.pdf');
+  expect((await downloadPromise).suggestedFilename()).toBe('Durga-Manohar-Mallelli-Resume.pdf');
   const resume = await request.get('/resume');
   expect(resume.status()).toBe(200);
   expect((await resume.body()).subarray(0, 4).toString()).toBe('%PDF');
@@ -133,7 +133,7 @@ test('project dialogs, mobile menu, clipboard, and real resume download', async 
 test('reduced motion, metadata, and accessibility', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page).toHaveTitle(/Koppula Sai Tharun Reddy/);
+  await expect(page).toHaveTitle(/Durga Manohar Mallelli/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /opengraph-image/);
   await expect(page.locator('.project-stack')).not.toHaveAttribute('data-stacking', 'true');
   await expect(page.locator('.project-card').first()).toHaveCSS('position', 'static');
@@ -204,12 +204,12 @@ test('dark theme toggles, persists, follows the device setting, and stays access
 
 test('deployed metadata, sharing image, and download headers', async ({ page, request }) => {
   await page.goto('/');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://saitharunreddy.me');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://devfolio-manu.netlify.app');
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.status()).toBe(200);
-  expect(await sitemap.text()).toContain('https://saitharunreddy.me');
+  expect(await sitemap.text()).toContain('https://devfolio-manu.netlify.app');
   const robots = await request.get('/robots.txt');
-  expect(await robots.text()).toContain('https://saitharunreddy.me/sitemap.xml');
+  expect(await robots.text()).toContain('https://devfolio-manu.netlify.app/sitemap.xml');
   const image = await request.get('/opengraph-image');
   expect(image.status()).toBe(200);
   expect(image.headers()['content-type']).toContain('image/png');
