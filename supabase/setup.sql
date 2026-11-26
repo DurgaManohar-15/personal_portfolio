@@ -8,11 +8,11 @@ create table if not exists private.portfolio_owner (
 );
 alter table private.portfolio_owner enable row level security;
 insert into private.portfolio_owner(singleton, user_id)
-select true, id from auth.users where lower(email) = 'saitharunreddy@writecode.in' and email_confirmed_at is not null
+select true, id from auth.users where lower(email) = 'durgamanohar15@gmail.com' and email_confirmed_at is not null
 on conflict (singleton) do update set user_id = excluded.user_id;
 do $$ begin
   if not exists (select 1 from private.portfolio_owner) then
-    raise exception 'Create and confirm saitharunreddy@writecode.in in Authentication → Users first.';
+    raise exception 'Create and confirm durgamanohar15@gmail.com in Authentication → Users first.';
   end if;
 end $$;
 

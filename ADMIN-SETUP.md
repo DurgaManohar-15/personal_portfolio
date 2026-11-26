@@ -4,9 +4,9 @@ The admin lives at `/admin`. The public site keeps its bundled content until the
 
 ## 1. Create your sole owner
 
-Open [your Supabase project](https://supabase.com/dashboard/project/idwftxeyowgcymgddsbb).
+Open your Supabase project dashboard.
 
-In **Authentication → Users → Add user → Create new user**, create `saitharunreddy@writecode.in`, choose your own strong password, and enable **Auto Confirm User**. Keep the password private; use it at `/admin`.
+In **Authentication → Users → Add user → Create new user**, create `durgamanohar15@gmail.com`, choose your own strong password, and enable **Auto Confirm User**. Keep the password private; use it at `/admin`.
 
 In **Authentication → Sign In / Providers**, disable **Allow new users to sign up**. Keep Email/password enabled. No public registration is provided by the portfolio. Use the Supabase dashboard if you need to recover or change the owner password.
 
@@ -21,9 +21,9 @@ The script is safe to run again and does not erase existing portfolio content. T
 Under your Vercel project → Settings → Environment Variables, add to Production and Preview:
 
 ```text
-NEXT_PUBLIC_SUPABASE_URL=https://idwftxeyowgcymgddsbb.supabase.co
+NEXT_PUBLIC_SUPABASE_URL=<your Supabase project URL>
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<your publishable key from Supabase>
-NEXT_PUBLIC_SITE_URL=https://saitharunreddy.me
+NEXT_PUBLIC_SITE_URL=<your deployed Vercel or custom domain URL>
 ```
 
 Use the publishable or legacy anon key, never a secret or service-role key. Redeploy after changing environment variables. Local development uses the ignored `.env.local` file.
