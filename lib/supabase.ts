@@ -28,7 +28,7 @@ export async function ownerDatabase() {
   if (!backendConfigured()) throw new Error('Supabase has not been connected yet.');
   const db = await sessionDatabase();
   const { data: { user }, error } = await db.auth.getUser();
-  if (error || !user || user.email?.toLowerCase() !== 'saitharunreddy@writecode.in') throw new Error('Please sign in with your owner account.');
+  if (error || !user || user.email?.toLowerCase() !== 'durgamanohar15@gmail.com') throw new Error('Please sign in with your owner account.');
   const { data: allowed, error: permissionError } = await db.rpc('is_portfolio_owner');
   if (permissionError || allowed !== true) throw new Error('This account does not have portfolio editing access.');
   return db;
